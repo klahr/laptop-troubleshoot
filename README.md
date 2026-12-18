@@ -7,9 +7,7 @@ You only need two instruments:
 - a **digital multimeter (DMM)**
 - an **oscilloscope**
 
-The guide is built around a simple idea. **Power flows through a laptop in a fixed order, so you follow it in that same order.** Each stage depends on the one before it. If you measure in order, the first stage that fails shows you where the fault is, and you don't waste time on rails that are dead only because something upstream is missing.
-
-The decision logic is written as [Mermaid](https://mermaid.js.org/) flowcharts, which GitHub renders directly. The text around each flowchart explains *why* each measurement matters. That way you learn the method, not only the steps.
+**Power flows through a laptop in a fixed order, so measure in that same order.** Each stage depends on the one before it, so the first stage that fails shows you where the fault is, and you don't waste time on rails that are dead only because something upstream is missing.
 
 > **Important:** Every voltage, resistance and frequency in this guide is a **typical** value. Laptop designs differ a lot between manufacturers, generations and even board revisions. Always check the **schematic and boardview for your specific board** before you decide that a part is faulty.
 
@@ -40,7 +38,7 @@ The decision logic is written as [Mermaid](https://mermaid.js.org/) flowcharts, 
 
 ## 1. Safety First
 
-Laptop boards run at low voltage, but you can still hurt yourself or the board. Read this section before you probe anything.
+Laptop boards run at low voltage, but you can still hurt yourself or the board.
 
 ### 1.1 Electrostatic Discharge (ESD)
 
@@ -69,8 +67,6 @@ The input rail (VIN / B+) has bulk capacitors that can hold charge for seconds o
 - If a capacitor still holds charge, discharge it through a resistor (for example 1 kΩ, 1 W). **Never use a screwdriver.**
 
 ### 1.4 Oscilloscope Grounding: the Probe Ground Clip Hazard
-
-This is the safety rule people know least, and breaking it destroys equipment.
 
 On a normal **mains-powered bench oscilloscope**, the **ground clip of every probe is connected to mains earth** through the scope's power cord. That has three consequences:
 
@@ -107,7 +103,7 @@ flowchart TD
 
 ### 2.1 Digital Multimeter
 
-You will use four modes most of the time. Knowing what each one *actually measures* helps you read the results correctly.
+You will use four modes most of the time.
 
 | Mode | Symbol | What it does | Used for |
 |---|---|---|---|
@@ -147,7 +143,7 @@ A multimeter shows an *average*. A scope shows *what happens over time*. That is
 
 ## 3. How a Laptop Powers On (The Big Picture)
 
-Before you troubleshoot, you need a mental model of the power-on sequence. Names and details vary between vendors, but the structure is almost always the same:
+Names and details vary between vendors, but the power-on sequence almost always has this structure:
 
 1. **Adapter → DC jack → input protection.** The adapter supplies 19–20 V (barrel jack), or 5 V that is later negotiated up to 15/20 V (USB-C PD).
 2. **Charger IC → input MOSFETs → VIN / B+.** The charger IC detects a valid adapter (ACDET/ACOK) and turns on the input MOSFETs. B+ (the main system input rail) comes up at roughly adapter voltage, or at battery voltage when running on battery.
@@ -165,8 +161,6 @@ Before you troubleshoot, you need a mental model of the power-on sequence. Names
 ---
 
 ## 4. Overview Flowchart
-
-This is the whole process at a glance. Each box links to a detailed stage further down.
 
 ```mermaid
 flowchart TD
@@ -196,7 +190,7 @@ flowchart TD
 
 ## 5. Stage 1 – External Checks: Adapter, Cable, DC Jack
 
-**Why start here?** It's the cheapest and fastest check, and a surprising number of "dead" laptops just have a bad adapter or a broken jack. Never open a board before you have ruled out what's outside it.
+**Why start here?** It's the cheapest and fastest check, and many "dead" laptops just have a bad adapter or a broken jack. Rule out what's outside the board before you open it.
 
 ### 5.1 Barrel-Jack Adapters
 
@@ -686,7 +680,7 @@ flowchart TD
 
 ## 13. Common Failure Patterns
 
-Experience shows that most dead boards fall into a few patterns. Use this table as a shortcut, but **confirm with measurements** before replacing anything.
+Most dead boards fall into a few patterns. Use this table as a shortcut, but **confirm with measurements** before replacing anything.
 
 | Symptom | Likely cause | Where to look |
 |---|---|---|
